@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sodur — Estudio Digital & Datos | Sofía Durante</title>
+  <meta name="description"
+    content="Diseño web, identidad en redes sociales, contenido creativo y organización de datos para emprendimientos en Buenos Aires. Por Sofía Durante." />
+
+  <!-- Google Fonts: Pacifico (Script vibrante) + Plus Jakarta Sans (Editorial Bold) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Pacifico&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap"
+    rel="stylesheet">
+
+  <!-- Hoja de estilos externa -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand-lockup">
+        <span class="font-script brand-logo">sodur</span>
+        <span class="brand-sub">Estudio Digital & Datos</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#trabajos">Trabajos & Rubros</a>
+        <a href="#resenas">Reseñas & DMs</a>
+        <a href="#armar-combo">Armá tu combo</a>
+      </nav>
+
+      <a href="#armar-combo" class="btn-pill btn-pink">
+        Charlemos ✨
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== CINTA MARQUEE ==================== -->
+  <div class="marquee-bar" aria-hidden="true">
+    <div class="marquee-track">
+      <span>✦ DISEÑO QUE VENDE</span>
+      <span>📊 DATOS Y COSTOS EN ORDEN</span>
+      <span>💻 WEBS & CATÁLOGOS RÁPIDOS</span>
+      <span>🌸 REDES CON IDENTIDAD</span>
+      <span>✨ BUENOS AIRES · BY SOFÍA DURANTE</span>
+      <span>✦ DISEÑO QUE VENDE</span>
+      <span>📊 DATOS Y COSTOS EN ORDEN</span>
+      <span>💻 WEBS & CATÁLOGOS RÁPIDOS</span>
+      <span>🌸 REDES CON IDENTIDAD</span>
+      <span>✨ BUENOS AIRES · BY SOFÍA DURANTE</span>
+    </div>
+  </div>
+
+  <!-- ==================== HERO COLLAGE ==================== -->
+  <section id="inicio" class="hero">
+    <div class="container hero-grid">
+
+      <!-- Columna Izquierda: Tipografía Collage + Barra interactiva -->
+      <div>
+        <div class="hero-stickers-top">
+          <span class="sticker-tag" style="background: var(--pink); transform: rotate(-2deg);">Gestión de redes.</span>
+          <span class="sticker-tag" style="background: var(--yellow); transform: rotate(1.5deg);">Web &amp; Catálogos.</span>
+          <span class="sticker-tag" style="background: var(--mint); transform: rotate(-1deg);">Orden &amp; Datos 📊</span>
+        </div>
+
+        <div class="hero-title-wrap">
+          <h1 class="font-editorial hero-title">
+            señales de que necesitas ordenar tu marca
+          </h1>
+
+          <!-- Caja estilo selección de Canva -->
+          <div class="canva-select-box">
+            <span class="canva-handle tl"></span>
+            <span class="canva-handle tr"></span>
+            <span class="canva-handle bl"></span>
+            <span class="canva-handle br"></span>
+            ¡y dejar de llevar los números a ojo! ✨
+          </div>
+        </div>
+
+        <p
+          style="font-size: 1.02rem; font-weight: 500; color: var(--burgundy-soft); max-width: 520px; margin-bottom: 18px;">
+          Soy <strong>Sofía Durante</strong>. Uno diseño visual llamativo con estructura de datos (Excel / Sheets + Web)
+          para que tu emprendimiento atraiga clientes por fuera y funcione con claridad por dentro.
+        </p>
+
+        <!-- Barra interactiva inspirada en el buscador "Una CM" -->
+        <div class="signal-bar-card">
+          <div
+            style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; display: flex; justify-content: space-between;">
+            <span>🔍 Tocá una señal o cambiá la frase:</span>
+            <span style="color: var(--dm-pink);">+ impacto real</span>
+          </div>
+
+          <div class="signal-pill-input">
+            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+              <span style="font-size: 0.85rem; font-weight: 700;">Necesitás:</span>
+              <span id="signal-active-text" class="signal-highlight">Una CM + Orden de Datos</span>
+            </div>
+            <button type="button" id="cycle-signal-btn" class="signal-up-btn" title="Ver otra señal"
+              aria-label="Cambiar señal">↑</button>
+          </div>
+
+          <div class="signal-chips" id="signal-chips">
+            <button type="button" class="signal-chip active" data-text="Una CM + Orden de Datos">📸 Feed sin constancia</button>
+            <button type="button" class="signal-chip" data-text="Planilla de Costos & Stock">🧮 Precios "a ojo"</button>
+            <button type="button" class="signal-chip" data-text="Una Web / Catálogo Rápido">🔗 Link en bio flojo</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna Derecha: Carpetas estilo macOS + Ventana Creativa -->
+      <div class="hero-collage-stage">
+        <div class="folder-sticker-group">
+          <div class="mac-folder animate-float" style="--rot: -3deg;" onclick="switchHeroTab('redes', event)">
+            <div class="mac-folder-icon">🌸</div>
+            <span>redes_2026</span>
+          </div>
+          <div class="mac-folder yellow animate-float-rev" style="--rot: 2deg;" onclick="switchHeroTab('datos', event)">
+            <div class="mac-folder-icon">📊</div>
+            <span>datos_excel</span>
+          </div>
+          <div class="mac-folder mint animate-float" style="--rot: -2deg;" onclick="switchHeroTab('web', event)">
+            <div class="mac-folder-icon">💻</div>
+            <span>web_kit</span>
+          </div>
+        </div>
+
+        <div class="collage-window">
+          <div class="window-topbar">
+            <div class="window-dots">
+              <i style="background: #FF5F56;"></i>
+              <i style="background: #FFBD2E;"></i>
+              <i style="background: #27C93F;"></i>
+            </div>
+            <span id="hero-window-label">carpeta: redes_2026 · sodur</span>
+            <span>✦</span>
+          </div>
+
+          <div class="window-body" id="hero-window-content">
+            <div class="mini-feed-grid">
+              <div class="mini-post" style="background: var(--burgundy); color: var(--pink-hot);">
+                <span>REEL 01</span>
+                <span class="font-script" style="font-size: 1.2rem;">estética</span>
+                <span>+4.2k ✨</span>
+              </div>
+              <div class="mini-post" style="background: var(--yellow); color: var(--burgundy);">
+                <span>CARRUSEL</span>
+                <span style="font-weight: 800; line-height: 1.1;">3 tips que venden</span>
+                <span>Guardados 📌</span>
+              </div>
+              <div class="mini-post" style="background: var(--white); color: var(--burgundy);">
+                <span>STORY</span>
+                <span style="background: var(--pink); padding: 2px 5px; border-radius: 5px;">Cupos hoy</span>
+                <span>Link directo →</span>
+              </div>
+            </div>
+            <div
+              style="background: var(--white); border: 2px solid var(--burgundy); border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+              <div>
+                <div style="font-weight: 800; font-size: 0.86rem;">Grilla + Guiones + Identidad</div>
+                <div style="font-size: 0.76rem; color: var(--burgundy-soft);">Contenido con estética editorial y objetivo comercial.</div>
+              </div>
+              <a href="#trabajos" class="btn-pill btn-pink" style="padding: 7px 14px; font-size: 0.76rem;">Ver →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECCIÓN 01: CÓMO FUNCIONA ==================== -->
+  <section id="como-funciona" class="how-section">
+    <div class="container">
+      <div class="how-header">
+        <svg class="sunburst-icon animate-spin-slow" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M32 4V16M32 48V60M4 32H16M48 32H60M12.2 12.2L20.7 20.7M43.3 43.3L51.8 51.8M51.8 12.2L43.3 20.7M20.7 43.3L12.2 51.8"
+            stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+          <circle cx="32" cy="32" r="10" fill="var(--yellow)" stroke="currentColor" stroke-width="3.5" />
+        </svg>
+        <span class="eyebrow">01 · PROCESO SODUR</span>
+        <h2 class="font-editorial section-h2">así es como podemos trabajar juntos</h2>
+      </div>
+
+      <div class="how-preview-frame" id="how-preview-box">
+        <span class="eyebrow" style="color: var(--pink-hot); margin-bottom: 6px;" id="how-step-badge">PASO 01</span>
+        <h3 class="font-script" style="font-size: 2.1rem; color: var(--yellow); margin-bottom: 10px;" id="how-step-heading">
+          Diagnóstico express de marca &amp; números
+        </h3>
+        <p style="max-width: 540px; font-size: 0.96rem; color: var(--cream);" id="how-step-copy">
+          Despúes de acordar una reunión online, en ella revisamos cómo se ve tu proyecto hoy en redes o web y dónde se pierden horas o plata en stock, precios o pedidos.
+        </p>
+      </div>
+
+      <div class="how-steps-row">
+        <button type="button" class="how-step-btn active" onclick="selectHowStep(0, this)">
+          <span class="how-step-num">01</span>
+          <span class="how-step-label">Arrancamos! cerramos el contrato, se abona el 50% para reservar tu lugar en agenda y calendizar el proyecto. 🔍</span>
+        </button>
+        <button type="button" class="how-step-btn" onclick="selectHowStep(1, this)">
+          <span class="how-step-num">02</span>
+          <span class="how-step-label"> Analizamos tu marca, tus objetivos, lo que queres transmitir, las referencias que te gustan y tu mercado. 🎨📊</span>
+        </button>
+        <button type="button" class="how-step-btn" onclick="selectHowStep(2, this)">
+          <span class="how-step-num">03</span>
+          <span class="how-step-label">Empiezo a crear bocetos, explorar ideas, definir colores y desarrollar propuestas para que veas tu marca cobrar vida!</span>
+        </button>
+        <button type="button" class="how-step-btn" onclick="selectHowStep(3, this)">
+          <span class="how-step-num">04</span>
+          <span class="how-step-label">Te presento las propuestas, recibo tus comentarios, ajustamos detalles y aprobamos la versión final. 🚀</span>
+        </button>
+        <button type="button" class="how-step-btn" onclick="selectHowStep(4, this)">
+          <span class="how-step-num">05</span>
+          <span class="how-step-label">Entrega final! Recibís  todos los archivos de tu marca, listos para usar, junto con una guía práctia para saber usarlos.</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECCIÓN 02: TRABAJOS & RUBROS ==================== -->
+  <section id="trabajos" class="cases-section">
+    <div class="container">
+      <div class="how-header">
+        <span class="eyebrow">02 · CASOS POR RUBRO</span>
+        <h2 class="font-editorial section-h2">soluciones pensadas para tu rubro</h2>
+      </div>
+
+      <div class="rubro-stack">
+
+        <!-- Rubro 1: Gastronomía & Café -->
+        <article class="rubro-card pink-bg">
+          <div class="rubro-card-top">
+            <div>
+              <span class="rubro-pill-badge" style="background: var(--yellow);">GASTRONOMÍA &amp; CAFÉ</span>
+              <h3 class="font-editorial" style="font-size: clamp(1.7rem, 3.6vw, 2.5rem); margin-top: 8px;">
+                Cafeterías, pastelerías y locales de comida
+              </h3>
+            </div>
+          </div>
+
+          <div class="rubro-workspace">
+            <div class="workspace-thumbs">
+              <button type="button" class="thumb-tab active" onclick="switchRubroTab('cafe', 0, this)">☕ Feed &amp; Carta</button>
+              <button type="button" class="thumb-tab" onclick="switchRubroTab('cafe', 1, this)">🥐 Costos &amp; Recetas</button>
+              <button type="button" class="thumb-tab" onclick="switchRubroTab('cafe', 2, this)">📍 Promo &amp; Local</button>
+            </div>
+            <div class="workspace-canvas" id="rubro-cafe-canvas">
+              <div>
+                <strong style="font-size: 1.15rem; display: block; margin-bottom: 6px;">Grilla visual llamativa + carta digital ágil</strong>
+                <p style="font-size: 0.92rem; color: var(--burgundy-soft);">
+                  Piezas para promos de merienda, lanzamientos de temporada y acceso rápido a menú, horarios y ubicación.
+                </p>
+              </div>
+              <button type="button" class="view-collection-btn" onclick="openCaseModal('cafe')">Ver detalle del caso ✨</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Rubro 2: Indumentaria & Emprendimientos -->
+        <article class="rubro-card yellow-bg">
+          <div class="rubro-card-top">
+            <div>
+              <span class="rubro-pill-badge" style="background: var(--pink);">INDUMENTARIA &amp; TIENDAS</span>
+              <h3 class="font-editorial" style="font-size: clamp(1.7rem, 3.6vw, 2.5rem); margin-top: 8px;">
+                Marcas de ropa, accesorios y drops
+              </h3>
+            </div>
+          </div>
+
+          <div class="rubro-workspace">
+            <div class="workspace-thumbs">
+              <button type="button" class="thumb-tab active" onclick="switchRubroTab('moda', 0, this)">👗 Catálogo &amp; Drops</button>
+              <button type="button" class="thumb-tab" onclick="switchRubroTab('moda', 1, this)">📦 Stock por Talle</button>
+              <button type="button" class="thumb-tab" onclick="switchRubroTab('moda', 2, this)">💬 Consultas a Venta</button>
+            </div>
+            <div class="workspace-canvas" id="rubro-moda-canvas">
+              <div>
+                <strong style="font-size: 1.15rem; display: block; margin-bottom: 6px;">Catálogo claro + control de stock sin caos</strong>
+                <p style="font-size: 0.92rem; color: var(--burgundy-soft);">
+                  Mostrá cada colección con orden, evitá responder siempre lo mismo por DM y tené al día talles, reposiciones y márgenes.
+                </p>
+              </div>
+              <button type="button" class="view-collection-btn" onclick="openCaseModal('moda')">Ver detalle del caso ✨</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Rubro 3: Servicios & Bienestar -->
+        <article class="rubro-card lavender-bg">
+          <div class="rubro-card-top">
+            <div>
+              <span class="rubro-pill-badge" style="background: var(--mint);">SERVICIOS &amp; BIENESTAR</span>
+              <h3 class="font-editorial" style="font-size: clamp(1.7rem, 3.6vw, 2.5rem); margin-top: 8px;">
+                Estudios, consultorios y profesionales independientes
+              </h3>
+            </div>
+          </div>
+
+          <div class="rubro-workspace">
+            <div class="workspace-thumbs">
+              <button type="button" class="thumb-tab active" onclick="switchRubroTab('servicios', 0, this)">🧘‍♀️ Confianza &amp; Marca</button>
+              <button type="button" class="thumb-tab" onclick="switchRubroTab('servicios', 1, this)">🗓️ Cupos &amp; Agenda</button>
+              <button type="button" class="thumb-tab" onclick="switchRubroTab('servicios', 2, this)">💳 Cobros &amp; Control</button>
+            </div>
+            <div class="workspace-canvas" id="rubro-servicios-canvas">
+              <div>
+                <strong style="font-size: 1.15rem; display: block; margin-bottom: 6px;">Presencia clara + seguimiento de clientes</strong>
+                <p style="font-size: 0.92rem; color: var(--burgundy-soft);">
+                  Explicá qué hacés en segundos, ordená turnos, renovaciones o sesiones y tené visibilidad real de ingresos y gastos.
+                </p>
+              </div>
+              <button type="button" class="view-collection-btn" onclick="openCaseModal('servicios')">Ver detalle del caso ✨</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECCIÓN 03: RESEÑAS & DMS ==================== -->
+  <section id="resenas" class="dms-section">
+    <div class="container">
+      <div class="how-header">
+        <span class="eyebrow">03 · FEEDBACK &amp; CONVERSACIONES</span>
+        <h2 class="font-editorial section-h2">cuando el orden y el diseño se notan</h2>
+      </div>
+
+      <div class="dm-stack-grid">
+        <div class="dm-card">
+          <span class="omg-sticker">¡AL FIN!</span>
+          <div class="dm-bubble-in">
+            "Sofi, por fin sé cuánto me queda limpio por mes y el feed ya no parece un rejunte de fotos sueltas 😭"
+          </div>
+          <div class="dm-bubble-out">
+            "¡Qué alegríaa! Cuando los números y la estética van de la mano se labura mil veces más tranquila ✨"
+          </div>
+        </div>
+
+        <div class="dm-card">
+          <div class="ig-comment-box">
+            <strong>cafeterías</strong> comentaron:
+            <p style="margin-top: 4px;">"Pasar el menú y los horarios a una vista limpia nos ahorró banda de mensajes repetidos. Súper práctico."</p>
+          </div>
+        </div>
+
+        <div class="dm-card">
+          <div class="dm-bubble-in">
+            "Me encantó que me explicaras cómo usar la planilla de excel, sin fórmulas imposibles."
+          </div>
+          <div class="dm-bubble-out">
+            "La idea es que la uses todos los días sin depender de nadie 📊💖"
+          </div>
+        </div>
+
+        <div class="dm-card">
+          <div class="ig-comment-box">
+            <strong>@emprendimientos de indumentaria</strong> comentaron:
+            <p style="margin-top: 4px;">"Arrancamos con redes y terminamos ordenando toda la base de clientes. Re recomendable."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECCIÓN 04: ARMÁ TU COMBO + GMAIL ==================== -->
+  <section id="armar-combo" class="builder-section">
+    <div class="container">
+      <div class="how-header">
+        <span class="eyebrow">04 · PROPUESTA RÁPIDA</span>
+        <h2 class="font-editorial section-h2">armá tu combo y mandalo por Gmail</h2>
+      </div>
+
+      <div class="builder-box">
+        <p style="font-weight: 800; font-size: 0.92rem;">1. ¿De qué rubro es tu proyecto?</p>
+        <div class="choice-pills" id="rubro-choices">
+          <button type="button" class="choice-pill selected" data-val="Cafetería / Gastronomía">☕ Cafetería / Gastronomía</button>
+          <button type="button" class="choice-pill" data-val="Indumentaria / Emprendimiento">👗 Indumentaria / Emprendimiento</button>
+          <button type="button" class="choice-pill" data-val="Servicios / Bienestar">🧘‍♀️ Servicios / Bienestar</button>
+          <button type="button" class="choice-pill" data-val="Otro rubro">✨ Otro rubro</button>
+        </div>
+
+        <p style="font-weight: 800; font-size: 0.92rem;">2. ¿Qué necesitás primero?</p>
+        <div class="choice-pills" id="need-choices">
+          <button type="button" class="choice-pill selected" data-val="Combo completo (Redes + Web + Planillas)">🚀 Combo completo</button>
+          <button type="button" class="choice-pill" data-val="Gestión y estética de redes">🎨 Redes + estética</button>
+          <button type="button" class="choice-pill" data-val="Planillas de costos, stock y datos">📊 Planillas y datos</button>
+          <button type="button" class="choice-pill" data-val="Web o catálogo rápido">💻 Web / catálogo</button>
+        </div>
+
+        <div class="live-preview-msg" id="generated-message">
+          ¡Hola Sofi! 👋 Tengo un proyecto de <strong>Cafetería / Gastronomía</strong> y me interesa el <strong>Combo completo (Redes + Web + Planillas)</strong> de sodur. ¿Charlamos 15 minutos sin compromiso? ✨
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+          <button type="button" id="send-gmail-btn" class="btn-pill btn-burgundy">
+            Enviar propuesta por Gmail ✉️
+          </button>
+          <button type="button" id="copy-dm-btn" class="btn-pill btn-white">
+            Copiar mensaje 📋
+          </button>
+          <span id="copy-toast" style="display: none; font-size: 0.84rem; font-weight: 800; color: var(--burgundy);">
+            ¡Copiado! ✨
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;">
+      <div>
+        <span class="font-script" style="font-size: 1.8rem; color: var(--pink-hot);">sodur</span>
+        <p style="font-size: 0.86rem; opacity: 0.88;">Estudio Digital &amp; Datos · by Sofía Durante · Buenos Aires</p>
+      </div>
+      <div style="font-size: 0.84rem; opacity: 0.85;">
+        Contacto: <strong>sodurdatos@gmail.com</strong>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DE CASOS ==================== -->
+  <div class="modal-backdrop" id="case-modal" onclick="if(event.target === this) closeCaseModal()">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeCaseModal()" aria-label="Cerrar">✕</button>
+      <span class="eyebrow" id="modal-tag">CASO MODELO</span>
+      <h3 class="font-editorial" style="font-size: 1.8rem; margin: 6px 0 12px;" id="modal-title">Título</h3>
+      <p style="font-size: 0.95rem; margin-bottom: 18px;" id="modal-desc">Descripción</p>
+      <a href="#armar-combo" class="btn-pill btn-burgundy" onclick="closeCaseModal()">Pedir algo así por Gmail ✉️</a>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPT ==================== -->
+  <script>
+    // 1. Señales interactivas del Hero
+    const signals = [
+      "Una CM + Orden de Datos",
+      "Planilla de Costos & Stock",
+      "Una Web / Catálogo Rápido",
+      "Identidad + Tablero de Ventas"
+    ];
+    let signalIndex = 0;
+    const signalTextEl = document.getElementById('signal-active-text');
+    const cycleSignalBtn = document.getElementById('cycle-signal-btn');
+
+    function setSignal(text, e) {
+      if (signalTextEl) signalTextEl.textContent = text;
+      document.querySelectorAll('#signal-chips .signal-chip').forEach(chip => {
+        chip.classList.toggle('active', chip.dataset.text === text);
+      });
+      if (e) spawnEmojiBurst(e, '✨');
+    }
+
+    if (cycleSignalBtn) {
+      cycleSignalBtn.addEventListener('click', (e) => {
+        signalIndex = (signalIndex + 1) % signals.length;
+        setSignal(signals[signalIndex], e);
+      });
+    }
+
+    document.querySelectorAll('#signal-chips .signal-chip').forEach(chip => {
+      chip.addEventListener('click', (e) => {
+        setSignal(chip.dataset.text, e);
+      });
+    });
+
+    // 2. Carpetas del Hero
+    const HERO_TABS = {
+      redes: {
+        label: "carpeta: redes_2026 · sodur",
+        html: `
+          <div class="mini-feed-grid">
+            <div class="mini-post" style="background: var(--burgundy); color: var(--pink-hot);">
+              <span>REEL 01</span>
+              <span class="font-script" style="font-size: 1.2rem;">estética</span>
+              <span>+4.2k ✨</span>
+            </div>
+            <div class="mini-post" style="background: var(--yellow); color: var(--burgundy);">
+              <span>CARRUSEL</span>
+              <span style="font-weight: 800; line-height: 1.1;">3 tips que venden</span>
+              <span>Guardados 📌</span>
+            </div>
+            <div class="mini-post" style="background: var(--white); color: var(--burgundy);">
+              <span>STORY</span>
+              <span style="background: var(--pink); padding: 2px 5px; border-radius: 5px;">Cupos hoy</span>
+              <span>Link directo →</span>
+            </div>
+          </div>
+          <div style="background: var(--white); border: 2px solid var(--burgundy); border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+            <div>
+              <div style="font-weight: 800; font-size: 0.86rem;">Grilla + Guiones + Identidad</div>
+              <div style="font-size: 0.76rem; color: var(--burgundy-soft);">Contenido con estética editorial y objetivo comercial.</div>
+            </div>
+            <a href="#trabajos" class="btn-pill btn-pink" style="padding: 7px 14px; font-size: 0.76rem;">Ver →</a>
+          </div>
+        `
+      },
+      datos: {
+        label: "carpeta: datos_excel · sodur",
+        html: `
+          <div class="mini-feed-grid">
+            <div class="mini-post" style="background: var(--mint); color: var(--burgundy);">
+              <span>COSTOS</span>
+              <span style="font-weight: 800; line-height: 1.1;">Margen real por ítem</span>
+              <span>Cero sorpresas 📊</span>
+            </div>
+            <div class="mini-post" style="background: var(--white); color: var(--burgundy);">
+              <span>STOCK</span>
+              <span style="font-weight: 800; line-height: 1.1;">Alerta de reposición</span>
+              <span>Al día 📦</span>
+            </div>
+            <div class="mini-post" style="background: var(--lavender); color: var(--burgundy);">
+              <span>CAJA</span>
+              <span style="font-weight: 800; line-height: 1.1;">Ingresos vs gastos</span>
+              <span>Claridad ✅</span>
+            </div>
+          </div>
+          <div style="background: var(--white); border: 2px solid var(--burgundy); border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+            <div>
+              <div style="font-weight: 800; font-size: 0.86rem;">Planillas Excel / Sheets a medida</div>
+              <div style="font-size: 0.76rem; color: var(--burgundy-soft);">Decisiones con números claros sin complicarte.</div>
+            </div>
+            <a href="#armar-combo" class="btn-pill btn-yellow" style="padding: 7px 14px; font-size: 0.76rem;">Pedir →</a>
+          </div>
+        `
+      },
+      web: {
+        label: "carpeta: web_kit · sodur",
+        html: `
+          <div class="mini-feed-grid">
+            <div class="mini-post" style="background: var(--yellow); color: var(--burgundy);">
+              <span>LANDING</span>
+              <span style="font-weight: 800; line-height: 1.1;">Propuesta en 5 seg</span>
+              <span>Rápida 💻</span>
+            </div>
+            <div class="mini-post" style="background: var(--pink); color: var(--burgundy);">
+              <span>CATÁLOGO</span>
+              <span style="font-weight: 800; line-height: 1.1;">Productos ordenados</span>
+              <span>Fácil de ver ✨</span>
+            </div>
+            <div class="mini-post" style="background: var(--burgundy); color: var(--cream);">
+              <span>CONTACTO</span>
+              <span style="font-weight: 800; line-height: 1.1;">Directo a tu mail</span>
+              <span>Sin vueltas ✉️</span>
+            </div>
+          </div>
+          <div style="background: var(--white); border: 2px solid var(--burgundy); border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+            <div>
+              <div style="font-weight: 800; font-size: 0.86rem;">Sitios web y catálogos livianos</div>
+              <div style="font-size: 0.76rem; color: var(--burgundy-soft);">Listos para compartir en redes, tarjetas o campañas.</div>
+            </div>
+            <a href="#armar-combo" class="btn-pill btn-pink" style="padding: 7px 14px; font-size: 0.76rem;">Cotizar →</a>
+          </div>
+        `
+      }
+    };
+
+    function switchHeroTab(key, e) {
+      const tab = HERO_TABS[key];
+      if (!tab) return;
+      document.getElementById('hero-window-label').textContent = tab.label;
+      document.getElementById('hero-window-content').innerHTML = tab.html;
+      if (e) spawnEmojiBurst(e, '📁');
+    }
+
+    // 3. Pasos de "Cómo trabajamos"
+    const HOW_STEPS = [
+      {
+        badge: "PASO 01",
+        heading: "Diagnóstico express de marca & números",
+        copy: "Revisamos cómo se ve tu proyecto hoy en redes o web y dónde se pierden horas o plata en stock, precios o pedidos."
+      },
+      {
+        badge: "PASO 02",
+        heading: "Diseño visual + planillas que entienden todos",
+        copy: "Armamos tu identidad/grilla o web y configuramos tus tablas de costos, ventas o turnos con un formato simple y prolijo."
+      },
+      {
+        badge: "PASO 03",
+        heading: "Salida en marcha y acompañamiento",
+        copy: "Te entrego todo listo para usar, con guía práctica para que sostengas el ritmo y tomes decisiones con datos reales."
+      }
+    ];
+
+    function selectHowStep(index, btn) {
+      document.querySelectorAll('.how-step-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const s = HOW_STEPS[index];
+      document.getElementById('how-step-badge').textContent = s.badge;
+      document.getElementById('how-step-heading').textContent = s.heading;
+      document.getElementById('how-step-copy').textContent = s.copy;
+    }
+
+    // 4. Pestañas dentro de cada Rubro
+    const RUBRO_TABS = {
+      cafe: [
+        {
+          title: "Grilla visual apetitosa + carta digital ágil",
+          desc: "Piezas para promos de merienda, lanzamientos de temporada y acceso rápido a menú, horarios y ubicación."
+        },
+        {
+          title: "Costeo de recetas y combos",
+          desc: "Sabé qué producto deja mejor margen antes de lanzar promos o ajustar precios por inflación."
+        },
+        {
+          title: "Campañas para atraer gente del barrio",
+          desc: "Historias y publicaciones pensadas para convertir visitas locales en clientes habituales."
+        }
+      ],
+      moda: [
+        {
+          title: "Catálogo claro + control de stock sin caos",
+          desc: "Mostrá cada colección con orden, evitá responder siempre lo mismo por DM y tené al día talles, reposiciones y márgenes."
+        },
+        {
+          title: "Curva de talles y reposiciones",
+          desc: "Visualizá qué modelos y talles rotan más rápido para no clavar stock ni quedarte sin lo que más sale."
+        },
+        {
+          title: "Recorrido simple de consulta a compra",
+          desc: "Guiá a quien mira el feed o el catálogo directo hacia el pedido sin fricción."
+        }
+      ],
+      servicios: [
+        {
+          title: "Presencia clara + seguimiento de clientes",
+          desc: "Explicá qué hacés en segundos, ordená turnos, renovaciones o sesiones y tené visibilidad real de ingresos y gastos."
+        },
+        {
+          title: "Control de cupos y vencimientos",
+          desc: "Llevá el registro de asistencias, paquetes o turnos sin depender de revisar chats viejos."
+        },
+        {
+          title: "Resumen mensual de ingresos y gastos",
+          desc: "Tené claro cómo evoluciona tu facturación y qué gastos podés optimizar."
+        }
+      ]
+    };
+
+    function switchRubroTab(rubro, idx, btn) {
+      const parentCard = btn.closest('.rubro-card');
+      parentCard.querySelectorAll('.thumb-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+
+      const item = RUBRO_TABS[rubro][idx];
+      const canvas = document.getElementById(`rubro-${rubro}-canvas`);
+      canvas.innerHTML = `
+        <div>
+          <strong style="font-size: 1.15rem; display: block; margin-bottom: 6px;">${item.title}</strong>
+          <p style="font-size: 0.92rem; color: var(--burgundy-soft);">${item.desc}</p>
+        </div>
+        <button type="button" class="view-collection-btn" onclick="openCaseModal('${rubro}')">Ver detalle del caso ✨</button>
+      `;
+    }
+
+    // 5. Modal de detalle de caso
+    const CASE_MODAL_DATA = {
+      cafe: {
+        tag: "GASTRONOMÍA & CAFÉ",
+        title: "Identidad visual + control de costos gastronómicos",
+        desc: "Ideal para cafeterías, panaderías y locales de comida que quieren destacar su carta y sus promos en redes sin perder plata por no calcular insumos, mermas y márgenes."
+      },
+      moda: {
+        tag: "INDUMENTARIA & TIENDAS",
+        title: "Catálogo ordenado + control de stock y lanzamientos",
+        desc: "Pensado para marcas de indumentaria o accesorios que lanzan colecciones y necesitan que el público vea todo claro y el equipo sepa qué reponer."
+      },
+      servicios: {
+        tag: "SERVICIOS & BIENESTAR",
+        title: "Comunicación clara + seguimiento de clientes y caja",
+        desc: "Enfocado en estudios, espacios de bienestar y profesionales que quieren transmitir confianza y ordenar cupos, cobros y métricas mensuales."
+      }
+    };
+
+    function openCaseModal(key) {
+      const data = CASE_MODAL_DATA[key];
+      if (!data) return;
+      document.getElementById('modal-tag').textContent = data.tag;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-desc').textContent = data.desc;
+      document.getElementById('case-modal').classList.add('open');
+    }
+
+    function closeCaseModal() {
+      document.getElementById('case-modal').classList.remove('open');
+    }
+
+    // 6. Armador de Combo + Gmail / Copiar
+    const CONTACT_EMAIL = 'sodurdatos@gmail.com';
+    let selectedRubro = 'Cafetería / Gastronomía';
+    let selectedNeed = 'Combo completo (Redes + Web + Planillas)';
+
+    function updateGeneratedMessage() {
+      const box = document.getElementById('generated-message');
+      box.innerHTML = `¡Hola Sofi! 👋 Tengo un proyecto de <strong>${selectedRubro}</strong> y me interesa el <strong>${selectedNeed}</strong> de sodur. ¿Charlamos 15 minutos sin compromiso? ✨`;
+    }
+
+    document.querySelectorAll('#rubro-choices .choice-pill').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        document.querySelectorAll('#rubro-choices .choice-pill').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedRubro = btn.dataset.val;
+        updateGeneratedMessage();
+        spawnEmojiBurst(e, '✨');
+      });
+    });
+
+    document.querySelectorAll('#need-choices .choice-pill').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        document.querySelectorAll('#need-choices .choice-pill').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedNeed = btn.dataset.val;
+        updateGeneratedMessage();
+        spawnEmojiBurst(e, '💖');
+      });
+    });
+
+    function getPlainMessage() {
+      return `¡Hola Sofi! 👋 Tengo un proyecto de ${selectedRubro} y me interesa el ${selectedNeed} de sodur. ¿Charlamos 15 minutos sin compromiso? ✨`;
+    }
+
+    document.getElementById('send-gmail-btn').addEventListener('click', (e) => {
+      spawnEmojiBurst(e, '✉️');
+      const subject = `Propuesta sodur — ${selectedRubro}`;
+      const body = getPlainMessage();
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('copy-dm-btn').addEventListener('click', (e) => {
+      spawnEmojiBurst(e, '📋');
+      const plain = getPlainMessage();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(plain).catch(() => fallbackCopy(plain));
+      } else {
+        fallbackCopy(plain);
+      }
+
+      const toast = document.getElementById('copy-toast');
+      toast.style.display = 'inline';
+      setTimeout(() => { toast.style.display = 'none'; }, 4000);
+    });
+
+    function fallbackCopy(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+    }
+
+    // 7. Efecto divertido de burst de emojis al hacer clic
+    function spawnEmojiBurst(event, emoji) {
+      if (!event) return;
+      const el = document.createElement('span');
+      el.className = 'emoji-burst';
+      el.textContent = emoji;
+      el.style.left = `${event.clientX - 10}px`;
+      el.style.top = `${event.clientY - 10}px`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 950);
+    }
+  </script>
+</body>
+
+</html>
